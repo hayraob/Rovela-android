@@ -1,0 +1,603 @@
+ROVELA — STANDALONE ANDROID IMPLEMENTATION PROMPT MASTER PRODUCT
+SPECIFICATION + APPROVED ENGINEERING PATCHES Version: 1.0 Purpose: A
+self-contained instruction document for implementing the ROVELA Android
+application directly in an AI coding workspace, without requiring an
+uploaded source ZIP.
+
+======================================================================
+0. IMPORTANT WORKSPACE AND SOURCE RULE
+======================================================================
+
+This prompt is the complete task brief for the current implementation
+session.
+
+Do not ask the user to upload, attach, extract, or provide any ZIP
+archive. Do not claim that a ZIP archive was received. Do not assume
+that an existing source archive is available in the workspace. Do not
+spend time searching for a missing ZIP file.
+
+Treat the task as an Android source-project implementation that must be
+created and maintained directly in the current coding workspace. The
+project is NOT considered packaged yet.
+
+If a usable ROVELA Android project already exists in the current
+workspace: - Inspect it first. - Preserve its existing architecture and
+working code where compatible with this specification. - Apply the
+requirements to the workspace files. - Do not replace working modules
+unnecessarily.
+
+If no usable ROVELA Android project exists in the current workspace: -
+Create the Android source project directly in the workspace. - Implement
+the requirements below as real native Android source files. - Do not
+create a web app, PWA, browser dashboard, or website as a substitute.
+
+Do not pretend that unavailable source code was inspected or patched. If
+the workspace does not contain an existing project, explicitly state
+that you are creating the source project in the workspace based on this
+specification.
+
+The final deliverable for this session is a complete, organized Android
+source project in the workspace, with all requested code and
+configuration files present. Do not make successful ZIP packaging a
+prerequisite for doing the implementation. If the environment cannot
+provide a downloadable ZIP, explain that limitation and provide the
+exact source files or repository changes that were actually created.
+
+====================================================================== 1.
+PRODUCT IDENTITY — NON-NEGOTIABLE
+======================================================================
+
+Application name: ROVELA Application ID / package: com.silentdt.rovela
+Developer credit: Silent.dt by Haydar Primary language: Indonesian
+Currency: Indonesian Rupiah (IDR / Rp) Platform: Native Android
+application Architecture preference: Kotlin + Jetpack Compose + Room
+Operating model: Offline-first
+
+Never change the application ID without explicit user permission. Never
+change the developer credit without explicit user permission. Do not
+rebrand, rename, or replace ROVELA with another product. Preserve
+legitimate third-party library credits and license notices.
+
+ROVELA must be a real Android application, not: - a website, - a web
+dashboard, - a PWA, - a browser-only prototype, - a static UI mockup, -
+a collection of disconnected sample screens.
+
+The implementation must prioritize reliable trip planning and
+trustworthy group-finance calculations over decorative features.
+
+======================================================================
+2. CORE PRODUCT PRINCIPLES
+======================================================================
+
+ROVELA is an offline-first trip planning and group expense management
+application.
+
+Core principles: 1. Local-first data ownership. 2. No mandatory account
+or sign-in. 3. No mandatory internet connection for core features. 4. No
+mandatory AI API or remote service. 5. Predictable and auditable
+calculations. 6. Clear distinction between personal and shared money. 7.
+Accurate participant-level allocations. 8. Safe database transactions.
+9. Clear expense confirmation before saving. 10. Backup and restore with
+validation. 11. Indonesian-language interface and Rupiah formatting. 12.
+No fabricated data, fake success states, or misleading totals.
+
+The application should remain useful when the device is offline. Network
+access may be used only for optional features that do not compromise the
+core local workflow.
+
+======================================================================
+3. TECHNICAL ARCHITECTURE
+======================================================================
+
+Use native Android technologies.
+
+Preferred stack: - Kotlin - Jetpack Compose - Room persistence library -
+Kotlin Coroutines - Flow / StateFlow where appropriate - AndroidX
+architecture components - Gradle Android project structure
+
+Architecture guidance: - Keep UI, domain/business logic, data access,
+and persistence responsibilities separated. - Use repositories as the
+boundary between UI/domain logic and Room. - Use database transactions
+for operations that must be atomic. - Do not perform database work on
+the main thread. - Use structured concurrency. - Propagate coroutine
+cancellation correctly. - Avoid global mutable state. - Avoid duplicated
+financial calculation logic across screens. - Use one authoritative
+calculation/ledger layer for financial totals. - Keep formatting
+separate from calculation. - Store monetary values in integer Rupiah
+units (Long or another safe integer representation), not floating-point
+values. - Validate inputs before persistence. - Avoid silent fallbacks
+that conceal corrupted or missing data.
+
+Room requirements: - Define entities, DAOs, and database clearly. - Use
+appropriate foreign keys and indices. - Ensure destructive migrations
+are not used as a shortcut for production data. - Keep schema export
+configured. - Generate authentic Room schema JSON through a real
+build/KSP process when available. - Never fabricate a Room schema
+file. - Never create a fake Gradle wrapper JAR.
+
+If the workspace has no Android SDK/JDK/Gradle toolchain, continue
+source implementation and static checks. Do not claim a Gradle build,
+instrumentation test, emulator test, or APK generation succeeded unless
+it actually ran and produced evidence.
+
+======================================================================
+4. FINANCIAL MODEL — HIGHEST PRIORITY
+======================================================================
+
+Financial integrity is the most important correctness requirement in
+ROVELA.
+
+The app must distinguish: - total shared cash, - each participant’s
+allocation, - who physically holds the cash, - who paid an expense, -
+who benefited from an expense, - who owes money, - temporary loans, -
+permanent reallocation, - advances, - reimbursements, - actual expenses.
+
+These concepts are not interchangeable. Do not collapse them into one
+balance.
+
+Example: - 6 participants. - Each participant contributes Rp1,500,000. -
+Combined group pool = Rp9,000,000.
+
+The money may be held together physically, but the system must continue
+tracking each participant’s individual allocation. A combined cash pool
+does not mean participant ownership has been erased.
+
+Contributions are incoming funds. They are not expenses.
+
+A contribution of Rp1,500,000 from a participant increases that
+participant’s allocation and the relevant group cash balance. It must
+not be recorded as a trip expense.
+
+Personal expense: - A personal expense reduces only the allocation of
+the participant who owns that expense. - It must not be spread across
+the whole group. - If shared cash physically pays for a personal
+expense, record the amount as an obligation owed back to the shared fund
+or otherwise preserve the correct ownership accounting. - Never silently
+treat a personal purchase as a shared expense.
+
+Shared expense: - A shared expense is allocated among the people who
+benefited from it. - If all participants benefited, allocate among all
+selected trip participants. - If only selected participants benefited,
+allocate only among those selected participants. - Do not assume every
+expense is shared by everyone.
+
+Payer and beneficiaries: - The person who physically paid is not
+necessarily the person who benefits. - Payer must be recorded separately
+from beneficiaries. - Never infer that the payer alone bears the
+expense. - Never infer that the payer is automatically included or
+excluded from beneficiaries; follow the explicit beneficiary selection.
+
+Expense workflow: 1. Enter expense title. 2. Choose personal or shared
+expense. 3. For shared expense, choose all participants or selected
+beneficiaries. 4. If selected beneficiaries, select the exact
+participants. 5. Enter total amount. 6. Select payer separately. 7.
+Select payment source. 8. Select category. 9. Select date. 10. Add
+optional note. 11. Show allocation preview. 12. Confirm explicitly. 13.
+Save the expense and related ledger effects atomically.
+
+Before confirmation, show: - total expense, - payer, - beneficiaries, -
+each beneficiary’s allocation, - payment source, - any relevant balance
+effect.
+
+Rupiah allocation: - Use integer arithmetic. - Never use floating-point
+division for money. - The sum of participant allocations must equal the
+original expense exactly. - Any remainder must be assigned
+deterministically using a documented rule. - Never lose or create Rupiah
+through rounding. - Display values with Indonesian Rupiah formatting.
+
+Temporary loan vs permanent reallocation: - A temporary loan is a
+debt/receivable relationship and must remain identifiable as such. - A
+permanent reallocation changes ownership/allocation and must be recorded
+as such. - Do not silently convert a loan into a permanent contribution
+or expense. - Repayment must reduce the outstanding loan balance
+correctly. - Avoid double counting repayments as new income or expenses.
+
+Advances: - An advance is not automatically an expense. - Reconcile an
+advance against actual expenses. - Only actual expenses should enter
+expense totals. - Unused advance balances must remain visible and
+reconcilable. - Do not count the same advance and its settled expenses
+twice.
+
+Reimbursements: - A reimbursement settles an amount owed. - It must not
+create a second copy of the original group expense. - Keep original
+expense, payer, obligation, and settlement linked. - Prevent duplicate
+financial effects.
+
+Loans outside the trip budget: - A loan that is not part of the trip
+budget must not be counted as a trip expense unless the user explicitly
+changes its classification. - Keep external personal loans separate from
+trip spending.
+
+Ledger: - Use a clear ledger model for financial events. - Ledger
+entries must preserve their relationship to source entities. - Reversals
+should reference the original entry. - Do not edit historical events in
+a way that silently changes the audit trail. - Corrections should use
+explicit reversal/correction entries where appropriate. - Prevent
+duplicate advance records for the same expense where the data model
+requires uniqueness. - Reconcile ledger totals against participant
+allocations and cash balances.
+
+No double counting: - A single real-world expense must affect expense
+totals exactly once. - A reimbursement must not duplicate the original
+expense. - An advance must not be counted as both an advance and an
+expense. - A contribution must not be counted as an expense. - A loan
+must not be counted as trip spending unless explicitly classified. -
+Every displayed total must be traceable to underlying records.
+
+If a financial rule is ambiguous, do not invent a new rule. Preserve the
+existing behavior if it is clear; otherwise stop that specific
+implementation decision and ask the user one concise question.
+
+======================================================================
+5. TRIP AND PARTICIPANT DATA
+======================================================================
+
+The app should support creating and managing trips and their
+participants.
+
+At minimum, the data model should preserve: - trip identity and title, -
+trip dates where supplied, - trip status, - participant identity/display
+name, - participant membership in a trip, - contribution records, -
+expense records, - payment source, - beneficiary allocation, -
+loan/advance/reimbursement relationships, - notes and timestamps.
+
+Do not fabricate trip dates, participant names, amounts, or
+transactions.
+
+A participant’s allocation must remain independently queryable even if
+all money is physically held in one wallet or by one treasurer.
+
+Any participant removal or trip closure must not silently erase
+financial history.
+
+======================================================================
+6. USER EXPERIENCE AND INTERFACE
+======================================================================
+
+The interface must be a polished native Android experience.
+
+Design direction: - clean, - modern, - calm, - practical, - readable, -
+consistent, - not overcrowded, - easy to operate on a phone.
+
+Use Indonesian labels and natural Indonesian wording.
+
+Avoid: - generic template appearance, - excessive gradients, -
+unnecessary animation, - decorative elements that reduce readability, -
+tiny financial text, - hidden critical actions, - fake charts or
+fabricated dashboard metrics.
+
+Financial screens must emphasize clarity over decoration.
+
+Every destructive or financially meaningful action must have a clear
+confirmation step.
+
+Use empty states that explain what the user can do next. Never fill
+empty states with fake sample transactions unless they are explicitly
+marked as demo data and can be removed.
+
+Support different Android screen sizes. Prevent important buttons,
+totals, and input fields from being clipped or hidden.
+
+Use accessible touch targets, readable contrast, and clear focus
+behavior.
+
+======================================================================
+7. BACKUP AND RESTORE
+======================================================================
+
+Backup and restore are important because core data is local.
+
+Requirements: - Export a complete, versioned backup format. - Include
+all data needed to restore trips, participants, contributions, expenses,
+ledger entries, and related records. - Validate the backup before
+importing. - Reject malformed or unsupported backup content safely. -
+Avoid partial imports. - Use database transactions where needed so
+import is atomic. - Do not overwrite current user data without clear
+confirmation. - Report errors in understandable Indonesian. - Do not
+claim success when export/import failed. - Preserve data relationships
+and IDs where appropriate. - Handle cancellation correctly.
+
+Coroutine cancellation: - Catch kotlinx.coroutines.CancellationException
+before any broad Throwable catch. - Rethrow CancellationException. - Do
+not swallow cancellation as if it were a normal backup failure. - Apply
+this behavior to both export and import paths.
+
+======================================================================
+8. DATA SAFETY AND ANDROID BACKUP
+======================================================================
+
+Set android:allowBackup=“false” in the Android manifest for this
+approved scope.
+
+Do not rely on Android’s automatic backup behavior for sensitive local
+trip/financial records.
+
+Use the app’s explicit validated backup/restore workflow instead.
+
+Do not weaken data protection to make tests or builds easier.
+
+======================================================================
+9. APPROVED ENGINEERING PATCHES — BATCH #1–#3
+======================================================================
+
+The following six defect IDs and three test requirements are approved
+and must be implemented in the source project.
+
+IMPORTANT: - These are the only approved engineering changes for this
+task. - Do not silently expand the scope. - Do not apply later Batch #4
+or Batch #5 changes. - Do not redesign unrelated screens. - Do not
+introduce unrelated financial rules. - If an existing project is
+present, keep changes focused on the exact files listed below.
+
+Target file 1:
+app/src/main/java/com/silentdt/rovela/data/repository/LocalRovelaRepository.kt
+
+DEF-01 — Atomic trip snapshot: - Wrap the complete getTripSnapshot()
+database read sequence in database.withTransaction { … }. - Use the
+actual database instance: database.withTransaction. - Do not write
+this.withTransaction. - The goal is a consistent snapshot across all
+reads, preventing concurrent writes from producing a mixed/inconsistent
+snapshot. - Keep the method’s return type and externally visible
+behavior compatible with the existing repository API. - Do not move
+unrelated repository operations into the transaction.
+
+Target file 2: app/src/main/AndroidManifest.xml
+
+DEF-02 — Disable automatic Android backup: - Change android:allowBackup
+from true to false. - Keep other manifest declarations intact unless a
+direct syntax requirement makes a minimal adjustment necessary. - Do not
+remove permissions or components unrelated to this defect.
+
+Target file 3: .github/workflows/android-ci.yml
+
+DEF-03 — More resilient Android CI: - Add a guard for /dev/kvm
+availability before attempting emulator acceleration. - Configure
+lightweight emulator launch options: - -no-snapshot-save - -no-window -
+-gpu swiftshader_indirect - -noaudio - -no-boot-anim - Add an explicit
+timeout-minutes value to prevent indefinitely stuck jobs. - Add a
+fallback that creates a genuine Gradle wrapper JAR when the repository
+does not contain one, using an authentic Gradle wrapper generation
+process. - Never create an empty, placeholder, fabricated, or fake
+gradle-wrapper.jar. - Preserve the project’s actual Gradle version and
+wrapper configuration. - Keep CI steps deterministic and make failures
+visible. - Do not mark emulator tests as passed if the emulator did not
+actually start or tests were skipped. - If /dev/kvm is unavailable, use
+a safe supported fallback or skip only the emulator-dependent step with
+a clear status; do not pretend the tests ran.
+
+Target file 4:
+app/src/androidTest/java/com/silentdt/rovela/RovelaComposeUiTest.kt
+
+DEF-05 — Horizontal-scroll chip assertions: - For the chip labelled
+“Setoran awal”, call performScrollTo() before assertIsDisplayed(). - For
+the chip labelled “Hari ini”, call performScrollTo() before
+assertIsDisplayed(). - Preserve the test’s original intent and other
+assertions. - Do not remove the chips or weaken the tests.
+
+Target file 5:
+app/src/main/java/com/silentdt/rovela/data/backup/RovelaBackupManager.kt
+
+DEF-04 — Preserve coroutine cancellation: - Import
+kotlinx.coroutines.CancellationException. - In exportToJson, catch
+CancellationException before catch(Throwable), and rethrow it. - In
+importFromJson, catch CancellationException before catch(Throwable), and
+rethrow it. - Do not convert coroutine cancellation into an ordinary
+Result failure. - Preserve existing error handling for genuine
+non-cancellation failures. - Do not swallow cancellation in helper
+methods used by these paths.
+
+Target file 6:
+app/src/main/java/com/silentdt/rovela/data/local/entity/Entities.kt
+
+DEF-06 — Add required Room indices: - Add Index(value = [“expenseId”],
+unique = true) to PersonalAdvanceEntity. - Add Index(“relatedEntityId”)
+to LedgerEntryEntity. - Add Index(“reversalOfEntryId”) to
+LedgerEntryEntity. - Preserve existing entity fields, table names,
+foreign keys, and indices. - Ensure Room annotation syntax is valid. -
+Ensure the unique index enforces one PersonalAdvanceEntity per
+expenseId. - Do not add unrelated indices or alter other entities.
+
+Target file 7:
+app/src/androidTest/java/com/silentdt/rovela/RovelaInstrumentedTest.kt
+
+Add these three instrumented tests:
+
+1.  getTripSnapshotIsAtomicUnderConcurrentWalWritesAndSafeInsideNestedTransaction
+
+-   Verify getTripSnapshot() produces a consistent snapshot while
+    concurrent WAL writes occur.
+-   Verify it behaves safely when invoked from an already active/nested
+    database transaction, according to Room’s supported transaction
+    behavior.
+-   Use deterministic synchronization rather than timing-only sleeps
+    wherever possible.
+-   Clean up test data.
+-   Do not make the test flaky or dependent on arbitrary machine speed.
+
+2.  backupManagerRethrowsCancellationExceptionOnExportAndImport
+
+-   Verify CancellationException is rethrown by exportToJson.
+-   Verify CancellationException is rethrown by importFromJson.
+-   Use controlled test doubles or deterministic cancellation triggers.
+-   Assert the exception is not converted into an ordinary failure
+    result.
+
+3.  databaseRejectsDuplicatePersonalAdvanceForSameExpenseId
+
+-   Verify the unique Room index prevents two PersonalAdvanceEntity
+    records with the same expenseId.
+-   Verify the duplicate insertion fails as expected.
+-   Ensure test setup satisfies all foreign-key and required-field
+    constraints.
+-   Clean up test data.
+
+Add all imports required by the tests. Do not use unresolved references,
+placeholder test bodies, TODO-only tests, or assertions that always
+pass.
+
+======================================================================
+10. STRICT FILE SCOPE FOR PATCH MODE
+======================================================================
+
+If an existing ROVELA project is present in the workspace and its
+structure matches the target paths above, modify only these seven files
+for the approved Batch #1–#3 patch:
+
+1.  LocalRovelaRepository.kt
+2.  AndroidManifest.xml
+3.  android-ci.yml
+4.  RovelaComposeUiTest.kt
+5.  RovelaBackupManager.kt
+6.  Entities.kt
+7.  RovelaInstrumentedTest.kt
+
+Do not modify any other file during patch mode unless a required import
+or build configuration is demonstrably impossible without a minimal
+additional change. If such a change is essential, STOP and explain the
+exact blocker before expanding scope.
+
+If no project exists and a fresh source project must be created, the
+seven target files above must contain the approved behaviors in the
+newly created project. Create only the additional files genuinely
+required for a valid native Android project.
+
+Never invent an existing file’s contents. Inspect the workspace before
+editing.
+
+======================================================================
+11. EXPLICITLY OUT OF SCOPE
+======================================================================
+
+Do NOT apply Batch #4. Do NOT apply Batch #5. Do NOT perform unrelated
+cleanup. Do NOT redesign the application. Do NOT change the application
+ID. Do NOT change the developer credit. Do NOT convert the project into
+a website or PWA. Do NOT add cloud accounts, remote databases, mandatory
+APIs, or AI services. Do NOT invent new financial behavior. Do NOT
+remove existing working features merely to simplify implementation. Do
+NOT add fake Gradle wrapper binaries. Do NOT fabricate Room schema JSON.
+Do NOT claim tests/builds passed without actual execution evidence.
+
+Batch #4 and Batch #5 are intentionally deferred. Wait for explicit user
+approval before applying them.
+
+======================================================================
+12. TESTING AND VERIFICATION
+======================================================================
+
+Perform all checks available in the current environment.
+
+Static checks: - Confirm every target file exists. - Confirm imports
+resolve by source inspection. - Check Kotlin syntax and balanced
+braces/parentheses. - Check Room annotation placement and entity
+declarations. - Check manifest XML validity. - Check workflow YAML
+syntax/structure. - Inspect all changed lines. - Confirm only the
+approved files changed in patch mode. - Search for TODO-only tests,
+empty test bodies, fake assertions, and placeholder implementations. -
+Confirm CancellationException is rethrown before broad Throwable catches
+in both backup methods. - Confirm getTripSnapshot uses
+database.withTransaction. - Confirm allowBackup is false. - Confirm all
+three indices are present with the exact uniqueness/field behavior. -
+Confirm the two Compose chip assertions call performScrollTo() before
+assertIsDisplayed(). - Confirm all three instrumented tests are real
+tests.
+
+Build/test checks: - Run Gradle tasks only if the required JDK, Gradle
+wrapper, Android SDK, and dependencies are available. - Run unit tests
+and instrumented tests only when the environment supports them. - Do not
+claim emulator tests passed if no emulator was started. - Do not claim
+an APK was generated unless a real APK file exists. - Do not claim CI
+passed unless a real CI run reports success. - Record exact commands and
+actual results. - Clearly distinguish: A. source edits completed, B.
+static checks completed, C. Gradle build completed, D. unit tests
+completed, E. instrumented tests completed, F. APK generated, G.
+physical-device testing completed.
+
+A successful static check is not proof of a successful Android build.
+
+======================================================================
+13. GITHUB AND PHONE-ONLY WORKFLOW
+======================================================================
+
+The user primarily works from a phone and may not have a computer.
+
+Keep instructions suitable for GitHub mobile/web workflows.
+
+If the user has an established repository, preserve its repository and
+branch context rather than inventing a new repository.
+
+Do not ask for passwords, access tokens, or private credentials in chat.
+Do not expose secrets in workflow logs. Use GitHub Actions secrets only
+when genuinely required.
+
+The CI workflow should: - check out the repository, - set up the
+required JDK, - configure Android SDK, - set up or validate the Gradle
+wrapper, - run appropriate checks, - build the debug APK when
+possible, - upload the APK as an artifact, - upload an authentic Gradle
+wrapper JAR only if generated by the real wrapper process, - upload Room
+schema output only if it was genuinely generated by the Room/KSP build.
+
+Expected artifact names, when the corresponding files really exist: -
+rovela-debug-apk - rovela-gradle-wrapper - rovela-room-schema-v1
+
+Do not upload fabricated or empty artifacts.
+
+Explain the phone workflow in short, numbered steps after
+implementation: 1. Open the GitHub repository. 2. Review the changed
+source files. 3. Commit the changes. 4. Open Actions. 5. Select the
+relevant workflow run. 6. Check whether the run succeeded or failed. 7.
+Download the debug APK artifact if it exists. 8. Install and test it on
+an Android device. 9. Report any crash or incorrect financial
+calculation before moving to later batches.
+
+======================================================================
+14. REQUIRED FINAL REPORT
+======================================================================
+
+At the end, provide a concise but complete implementation report
+containing:
+
+A. Workspace status - Was an existing Android project found? - Was it
+reused or was a fresh source project created? - What source files were
+actually created or modified?
+
+B. Approved patch status - DEF-01 status - DEF-02 status - DEF-03
+status - DEF-04 status - DEF-05 status - DEF-06 status - Three
+instrumented test statuses
+
+C. Verification - Static checks performed and results. - Gradle build
+result, or exact reason it could not run. - Unit test result, or exact
+reason it could not run. - Instrumented test result, or exact reason it
+could not run. - APK result, or exact reason it could not be generated.
+
+D. File output - List the real source files created or modified. - If a
+downloadable project archive is supported, package the complete source
+project only after implementation and checks. - If archive
+creation/download is unsupported, do not claim an archive exists.
+Provide the actual source files or repository commit/workflow path.
+
+E. Next steps - Give the user simple phone-friendly GitHub Actions
+instructions. - State what must be verified on a physical Android
+device. - Do not proceed to Batch #4 or #5 without explicit approval.
+
+======================================================================
+15. FINAL EXECUTION DIRECTIVE
+======================================================================
+
+Read the entire specification before implementation.
+
+Then: 1. Inspect the current workspace. 2. Determine whether a usable
+ROVELA Android project already exists. 3. Reuse it if present; otherwise
+create a native Android source project directly in the workspace. 4.
+Implement the product and financial rules without inventing missing
+requirements. 5. Implement all approved Batch #1–#3 engineering fixes.
+6. Add the three real instrumented tests. 7. Run all checks actually
+supported by the environment. 8. Inspect the final source changes. 9.
+Provide the required honest implementation report.
+
+Do not respond with only a plan. Do not ask the user to upload a ZIP. Do
+not redirect the user to a web/PWA rebuild. Do not fabricate files, test
+results, build results, or APK outputs.
+
+The objective is a trustworthy native Android ROVELA source project,
+implemented directly in the workspace, with the approved fixes and tests
+completed as far as the available environment genuinely permits.
