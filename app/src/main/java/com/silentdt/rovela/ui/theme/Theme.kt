@@ -1,5 +1,6 @@
 package com.silentdt.rovela.ui.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -11,106 +12,53 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-val ForestPrimary = Color(0xFF1B4332)
-val ForestOnPrimary = Color(0xFFFFFFFF)
-val ForestContainer = Color(0xFFD8F3DC)
-val ForestOnContainer = Color(0xFF081C15)
-
-val SlateSecondary = Color(0xFF335C67)
-val SlateOnSecondary = Color(0xFFFFFFFF)
-val SlateContainer = Color(0xFFD9E6EA)
-val SlateOnContainer = Color(0xFF102A31)
-
-val WarmBackground = Color(0xFFF7F6F2)
-val WarmSurface = Color(0xFFFFFFFF)
-val WarmSurfaceVariant = Color(0xFFECEAE3)
-val InkOnSurface = Color(0xFF191C1A)
-val InkMuted = Color(0xFF525A55)
-val OutlineSubtle = Color(0xFFCFD4CF)
-
-val AlertError = Color(0xFFB3261E)
-val AlertErrorContainer = Color(0xFFFCE8E6)
-val AmberWarning = Color(0xFF9A5B00)
-val AmberWarningContainer = Color(0xFFFFF3DC)
+val OceanPrimary = Color(0xFF176B87)
+val OceanOnPrimary = Color(0xFFFFFFFF)
+val OceanPrimaryContainer = Color(0xFFCDEFF7)
+val OceanOnPrimaryContainer = Color(0xFF062E3B)
+val OceanSecondary = Color(0xFF159A9C)
+val OceanOnSecondary = Color(0xFFFFFFFF)
+val OceanSecondaryContainer = Color(0xFFBDEFEA)
+val OceanOnSecondaryContainer = Color(0xFF002F30)
 
 private val RovelaLightColors = lightColorScheme(
-    primary = ForestPrimary,
-    onPrimary = ForestOnPrimary,
-    primaryContainer = ForestContainer,
-    onPrimaryContainer = ForestOnContainer,
-    secondary = SlateSecondary,
-    onSecondary = SlateOnSecondary,
-    secondaryContainer = SlateContainer,
-    onSecondaryContainer = SlateOnContainer,
-    background = WarmBackground,
-    onBackground = InkOnSurface,
-    surface = WarmSurface,
-    onSurface = InkOnSurface,
-    surfaceVariant = WarmSurfaceVariant,
-    onSurfaceVariant = InkMuted,
-    outline = OutlineSubtle,
-    error = AlertError,
-    errorContainer = AlertErrorContainer,
+    primary = OceanPrimary, onPrimary = OceanOnPrimary,
+    primaryContainer = OceanPrimaryContainer, onPrimaryContainer = OceanOnPrimaryContainer,
+    secondary = OceanSecondary, onSecondary = OceanOnSecondary,
+    secondaryContainer = OceanSecondaryContainer, onSecondaryContainer = OceanOnSecondaryContainer,
+    tertiary = Color(0xFF477DAB),
+    background = Color(0xFFF3F8FA), onBackground = Color(0xFF142B33),
+    surface = Color(0xFFFFFFFF), onSurface = Color(0xFF142B33),
+    surfaceVariant = Color(0xFFE7F0F3), onSurfaceVariant = Color(0xFF50666E),
+    outline = Color(0xFFB9C9CE), outlineVariant = Color(0xFFD7E3E7),
+    error = Color(0xFFBA1A1A), errorContainer = Color(0xFFFFDAD6),
 )
 
 private val RovelaDarkColors = darkColorScheme(
-    primary = Color(0xFF8FD3A7),
-    onPrimary = Color(0xFF082115),
-    primaryContainer = Color(0xFF1B4332),
-    onPrimaryContainer = Color(0xFFD8F3DC),
-    secondary = Color(0xFF9AC5D1),
-    onSecondary = Color(0xFF0E2B33),
-    background = Color(0xFF121513),
-    onBackground = Color(0xFFE6E9E6),
-    surface = Color(0xFF191D1A),
-    onSurface = Color(0xFFE6E9E6),
-    surfaceVariant = Color(0xFF262C28),
-    onSurfaceVariant = Color(0xFFB4BEB7),
-    outline = Color(0xFF3E4741),
+    primary = Color(0xFF83D4E8), onPrimary = Color(0xFF003542),
+    primaryContainer = Color(0xFF07566A), onPrimaryContainer = Color(0xFFCDEFF7),
+    secondary = Color(0xFF71D5CD), onSecondary = Color(0xFF003735),
+    secondaryContainer = Color(0xFF075B59), onSecondaryContainer = Color(0xFFBDEFEA),
+    tertiary = Color(0xFFA4C9F1),
+    background = Color(0xFF0D1B20), onBackground = Color(0xFFE0EEF1),
+    surface = Color(0xFF14262D), onSurface = Color(0xFFE0EEF1),
+    surfaceVariant = Color(0xFF203840), onSurfaceVariant = Color(0xFFB4C9CF),
+    outline = Color(0xFF526A72), outlineVariant = Color(0xFF354D55),
+    error = Color(0xFFFFB4AB), errorContainer = Color(0xFF93000A),
 )
 
 private val RovelaTypography = Typography(
-    headlineSmall = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-    ),
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 19.sp,
-        lineHeight = 25.sp,
-    ),
-    titleMedium = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 16.sp,
-        lineHeight = 22.sp,
-    ),
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Normal,
-        fontSize = 15.sp,
-        lineHeight = 22.sp,
-    ),
-    bodyMedium = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Normal,
-        fontSize = 14.sp,
-        lineHeight = 20.sp,
-    ),
-    labelLarge = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Medium,
-        fontSize = 14.sp,
-        lineHeight = 20.sp,
-    ),
+    headlineSmall = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 30.sp),
+    titleLarge = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold, fontSize = 21.sp, lineHeight = 27.sp),
+    titleMedium = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 22.sp),
+    bodyLarge = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
+    bodyMedium = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 20.sp),
+    labelLarge = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 18.sp),
 )
 
 @Composable
 fun RovelaTheme(
-    darkTheme: Boolean = false,
+    darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
     MaterialTheme(
