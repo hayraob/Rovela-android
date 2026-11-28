@@ -1,6 +1,8 @@
 package com.silentdt.rovela.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -8,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -38,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.font.FontWeight
 import com.silentdt.rovela.data.local.entity.TripEntity
 import com.silentdt.rovela.data.local.entity.TripStatus
 import com.silentdt.rovela.domain.finance.RupiahFormatter
@@ -282,25 +286,49 @@ private fun CreateTripDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Buat Perjalanan Baru") },
+        containerColor = MaterialTheme.colorScheme.surface,
+        shape = MaterialTheme.shapes.extraLarge,
+        title = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = "Perjalanan baru",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = "Atur perjalanan dan keuangan grup dari satu tempat.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 420.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = {
                         title = it
                         errorMessage = null
                     },
-                    label = { Text("Nama Perjalanan") },
+                    label = { Text("Nama perjalanan *") },
                     placeholder = { Text("Contoh: Liburan Bandung") },
                     singleLine = true,
+                    shape = MaterialTheme.shapes.large,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = destination,
                     onValueChange = { destination = it },
-                    label = { Text("Tujuan (opsional)") },
+                    label = { Text("Tujuan") },
+                    placeholder = { Text("Kota atau lokasi tujuan") },
                     singleLine = true,
+                    shape = MaterialTheme.shapes.large,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
@@ -309,9 +337,10 @@ private fun CreateTripDialog(
                         startDateInput = it
                         errorMessage = null
                     },
-                    label = { Text("Tanggal Mulai (opsional, dd/MM/yyyy)") },
-                    placeholder = { Text("Contoh: 15/12/2026") },
+                    label = { Text("Tanggal mulai") },
+                    placeholder = { Text("DD/MM/YYYY") },
                     singleLine = true,
+                    shape = MaterialTheme.shapes.large,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
@@ -320,15 +349,20 @@ private fun CreateTripDialog(
                         endDateInput = it
                         errorMessage = null
                     },
-                    label = { Text("Tanggal Selesai (opsional, dd/MM/yyyy)") },
-                    placeholder = { Text("Contoh: 18/12/2026") },
+                    label = { Text("Tanggal selesai") },
+                    placeholder = { Text("DD/MM/YYYY") },
                     singleLine = true,
+                    shape = MaterialTheme.shapes.large,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = notes,
                     onValueChange = { notes = it },
-                    label = { Text("Catatan (opsional)") },
+                    label = { Text("Catatan") },
+                    placeholder = { Text("Tambahkan detail perjalanan (opsional)") },
+                    minLines = 2,
+                    maxLines = 3,
+                    shape = MaterialTheme.shapes.large,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 if (errorMessage != null) {
