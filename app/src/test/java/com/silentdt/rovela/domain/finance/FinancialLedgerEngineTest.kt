@@ -406,7 +406,7 @@ class FinancialLedgerEngineTest {
         val ledger = listOf(
             LedgerEntryEntity("l1", trip.id, p1.id, LedgerEntryType.CONTRIBUTION, cashDeltaRupiah = 1_000_000L, allocationDeltaRupiah = 1_000_000L, relatedEntityType = RelatedEntityType.CONTRIBUTION, relatedEntityId = "c1", description = "c1", timestampMillis = now),
             LedgerEntryEntity("l2", trip.id, p2.id, LedgerEntryType.CONTRIBUTION, cashDeltaRupiah = 1_000_000L, allocationDeltaRupiah = 1_000_000L, relatedEntityType = RelatedEntityType.CONTRIBUTION, relatedEntityId = "c2", description = "c2", timestampMillis = now),
-            LedgerEntryEntity("l3", trip.id, p2.id, LedgerEntryType.LOAN_ISSUED, cashDeltaRupiah = -300_000L, relatedEntityType = RelatedEntityType.LOAN, relatedEntityId = "loan-pool", description = "loan", timestampMillis = now),
+            LedgerEntryEntity("l3", trip.id, p2.id, LedgerEntryType.LOAN_CREATED, cashDeltaRupiah = -300_000L, relatedEntityType = RelatedEntityType.LOAN, relatedEntityId = "loan-pool", description = "loan", timestampMillis = now),
             LedgerEntryEntity("l4", trip.id, p2.id, LedgerEntryType.LOAN_REPAYMENT, cashDeltaRupiah = 100_000L, relatedEntityType = RelatedEntityType.LOAN, relatedEntityId = "loan-pool", description = "repay", timestampMillis = now),
         )
 
@@ -467,7 +467,7 @@ class FinancialLedgerEngineTest {
             payerParticipantId = p1.id,
             paymentSource = PaymentSource.ADVANCE_FUND,
             cashAdvanceId = "ca1",
-            category = ExpenseCategory.TICKETS,
+            category = ExpenseCategory.TICKETS_ACTIVITY,
             dateMillis = now,
             isReversed = false,
             createdAtMillis = now,
@@ -480,7 +480,7 @@ class FinancialLedgerEngineTest {
             totalAmountRupiah = 50_000L,
             payerParticipantId = p1.id,
             paymentSource = PaymentSource.SHARED_CASH,
-            category = ExpenseCategory.PARKING_TOLL,
+            category = ExpenseCategory.TRANSPORT,
             dateMillis = now,
             isReversed = true,
             createdAtMillis = now,
