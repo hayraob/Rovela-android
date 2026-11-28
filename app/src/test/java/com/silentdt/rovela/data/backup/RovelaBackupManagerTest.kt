@@ -73,7 +73,7 @@ class RovelaBackupManagerTest {
             participants = listOf(p1, p2),
             contributions = listOf(c1),
             expenses = listOf(e1),
-            expenseAllocations = listOf(a1, a2),
+            allocations = listOf(a1, a2),
             ledgerEntries = listOf(l1),
         )
     }
@@ -168,7 +168,7 @@ class RovelaBackupManagerTest {
         assertEquals(2, summary.participantCount)
         assertEquals(1, summary.expenseCount)
         assertEquals(1, summary.ledgerEntryCount)
-        assertEquals(2, restoredPayload?.expenseAllocations?.size)
+        assertEquals(2, restoredPayload?.allocations?.size)
     }
 
     @Test
@@ -189,7 +189,7 @@ class RovelaBackupManagerTest {
 
         // 2. Allocation sum mismatch
         val badAlloc = base.copy(
-            expenseAllocations = listOf(
+            allocations = listOf(
                 ExpenseAllocationEntity("a1", "t1", "e1", "p1", 100_000L, false),
                 ExpenseAllocationEntity("a2", "t1", "e1", "p2", 90_000L, false),
             ),
