@@ -1772,8 +1772,8 @@ private fun SettlePersonalAdvanceDialog(
                         label = { Text("Kas Bersama") },
                     )
                     FilterChip(
-                        selected = sourceType == ReimbursementSource.DIRECT_PARTICIPANT,
-                        onClick = { sourceType = ReimbursementSource.DIRECT_PARTICIPANT },
+                        selected = sourceType == ReimbursementSource.PARTICIPANT_DIRECT,
+                        onClick = { sourceType = ReimbursementSource.PARTICIPANT_DIRECT },
                         label = { Text("Langsung Antar Peserta") },
                     )
                 }
